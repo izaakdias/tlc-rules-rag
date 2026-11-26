@@ -1,0 +1,432 @@
+# Evaluation set for the TLC rules assistant.
+#
+# Written by reading the rule text, phrased the way a driver or operator would ask (not copied from
+# the rules, so keyword overlap does not hand the answer to BM25). Every `must_include` fact is
+# checked automatically against the text of its gold rule by `tlcrag eval-check`.
+#
+# Fields
+#   id            stable identifier
+#   question      the user question
+#   gold_rules    rule sections that answer it (any of them counts as a correct citation)
+#   must_include  short facts the answer must state (case-insensitive substring match)
+#   answerable    false -> the rules do not cover it; the correct behaviour is to say so
+#   type          fact | number | procedure | penalty | unanswerable
+
+- id: drv-age
+  question: How old do I need to be to get a TLC driver license?
+  gold_rules: ["80-04"]
+  must_include: ["19"]
+  type: number
+- id: drv-id-docs
+  question: What proof of identity do I have to show when I apply for my first TLC driver license?
+  gold_rules: ["80-04"]
+  must_include: ["photo", "Social Security"]
+  type: fact
+- id: drv-out-of-state-record
+  question: My driver's license is from New Jersey. What do I need to send the TLC about my driving history?
+  gold_rules: ["80-04"]
+  must_include: ["abstract", "90 days"]
+  type: procedure
+- id: drv-drug-test-new
+  question: Do new applicants have to take a drug test, and who pays for it?
+  gold_rules: ["80-04"]
+  must_include: ["expense"]
+  type: fact
+- id: drv-positive-test
+  question: What happens to my application if my drug test comes back positive?
+  gold_rules: ["80-04"]
+  must_include: ["den"]
+  type: fact
+- id: drv-fingerprints
+  question: Why does the TLC take fingerprints from driver applicants?
+  gold_rules: ["80-04"]
+  must_include: ["moral character"]
+  type: fact
+- id: drv-license-term
+  question: How long is a brand-new TLC driver license valid for?
+  gold_rules: ["80-06"]
+  must_include: ["three years"]
+  type: number
+- id: drv-renew-when
+  question: How far ahead of the expiration date should I submit my renewal application?
+  gold_rules: ["80-06"]
+  must_include: ["30 days"]
+  type: number
+- id: drv-late-renewal
+  question: I missed my renewal date. Can I still renew, and is there an extra charge?
+  gold_rules: ["80-06", "80-07"]
+  must_include: ["180 days", "$25"]
+  type: procedure
+- id: drv-renew-max
+  question: What is the latest I can renew after my license expired?
+  gold_rules: ["80-06"]
+  must_include: ["180 days"]
+  type: number
+- id: drv-drive-while-renewing
+  question: My license expired but my renewal is still being processed. Am I allowed to keep driving?
+  gold_rules: ["80-06"]
+  must_include: ["not valid"]
+  type: fact
+- id: drv-suspended-renewal
+  question: Can I use my license while it is suspended if I've already applied to renew it?
+  gold_rules: ["80-06"]
+  must_include: ["suspension ends"]
+  type: fact
+- id: drv-fee
+  question: How much does the TLC driver license cost?
+  gold_rules: ["80-07"]
+  must_include: ["$84"]
+  type: number
+- id: drv-refund
+  question: If my application is denied, do I get my license fee back?
+  gold_rules: ["80-07"]
+  must_include: ["not refund"]
+  type: fact
+- id: drv-replacement-fee
+  question: I lost my hack license. What does a replacement cost?
+  gold_rules: ["80-07"]
+  must_include: ["$25"]
+  type: number
+- id: drv-lost-license-report
+  question: How quickly do I need to tell the TLC that my license was stolen?
+  gold_rules: ["80-10"]
+  must_include: ["72 hours"]
+  type: number
+- id: drv-appearance-change
+  question: I shaved my beard and look very different from my license photo. Do I need to do anything?
+  gold_rules: ["80-10"]
+  must_include: ["photograph"]
+  type: procedure
+- id: drv-surrender-revoked
+  question: After my license is revoked, how long do I have to hand it back?
+  gold_rules: ["80-10"]
+  must_include: ["thirty days"]
+  type: number
+- id: drv-airport-check
+  question: What should a driver do right after dropping someone off at JFK?
+  gold_rules: ["80-18"]
+  must_include: ["inspect"]
+  type: procedure
+- id: drv-lost-item-taxi
+  question: A passenger left a phone in my yellow cab and I can't reach them. Where do I take it?
+  gold_rules: ["80-18"]
+  must_include: ["police precinct"]
+  type: procedure
+- id: drv-lost-item-fhv
+  question: Where can an Uber or other for-hire driver drop off property a rider forgot, if the rider can't be found?
+  gold_rules: ["80-18"]
+  must_include: ["Base"]
+  type: procedure
+- id: drv-reward-lost-item
+  question: Can I ask the passenger for money before giving back the bag they left in my car?
+  gold_rules: ["80-18"]
+  must_include: ["$100"]
+  type: penalty
+- id: drv-refuse-destination
+  question: Can a taxi driver refuse to take me to Westchester?
+  gold_rules: ["80-20"]
+  must_include: ["Westchester"]
+  type: fact
+- id: drv-ask-destination
+  question: Is a cab driver allowed to ask where I'm going before I get in?
+  gold_rules: ["80-20"]
+  must_include: ["seated"]
+  type: fact
+- id: drv-wheelchair-luggage
+  question: Can a driver say no to putting a passenger's wheelchair in the trunk?
+  gold_rules: ["80-20", "80-16"]
+  must_include: ["wheelchair"]
+  type: fact
+- id: drv-attendant
+  question: Can a driver insist that a passenger with a disability travel with someone helping them?
+  gold_rules: ["80-20", "80-17"]
+  must_include: ["attendant"]
+  type: fact
+- id: drv-ehail-refuse
+  question: I accepted a ride through an e-hail app and then saw the passenger. Can I cancel and refuse them?
+  gold_rules: ["80-20"]
+  must_include: ["E-Hail"]
+  type: fact
+- id: drv-route
+  question: Which route is the driver supposed to take if I don't ask for a specific one?
+  gold_rules: ["80-16"]
+  must_include: ["shortest"]
+  type: fact
+- id: drv-change-destination
+  question: Halfway through the ride I want to go somewhere else. Does the driver have to accept?
+  gold_rules: ["80-16"]
+  must_include: ["unsafe"]
+  type: fact
+- id: drv-receipt
+  question: What information has to be printed on a taxi receipt?
+  gold_rules: ["80-16"]
+  must_include: ["date", "trip number"]
+  type: fact
+- id: drv-ac
+  question: It's hot in the cab. Does the driver have to turn on the AC if I ask?
+  gold_rules: ["80-16"]
+  must_include: ["air conditioning"]
+  type: fact
+- id: drv-ac-fine
+  question: What's the fine for a driver who won't adjust the heat or AC when a passenger asks?
+  gold_rules: ["80-16"]
+  must_include: ["$25"]
+  type: penalty
+- id: drv-give-name
+  question: Does the driver have to tell me their license number if I ask?
+  gold_rules: ["80-16"]
+  must_include: ["License number"]
+  type: fact
+- id: drv-tip-ask
+  question: Is it allowed for a driver to tell passengers a tip is expected?
+  gold_rules: ["80-17"]
+  must_include: ["tip"]
+  type: fact
+- id: drv-tip-ask-fine
+  question: What is the penalty for asking a passenger for a tip?
+  gold_rules: ["80-17"]
+  must_include: ["$50"]
+  type: penalty
+- id: drv-nonpaying
+  question: A passenger in my taxi refuses to pay the fare. What am I supposed to do?
+  gold_rules: ["80-17"]
+  must_include: ["police precinct"]
+  type: procedure
+- id: drv-cash
+  question: Do taxi drivers have to accept cash?
+  gold_rules: ["80-17"]
+  must_include: ["currency"]
+  type: fact
+- id: drv-disability-surcharge
+  question: Can a driver charge extra for a passenger's service animal?
+  gold_rules: ["80-17"]
+  must_include: ["additional charge"]
+  type: fact
+- id: drv-overcharge-10
+  question: What happens to a driver who overcharges a passenger by $10 or more?
+  gold_rules: ["80-02"]
+  must_include: ["revoke"]
+  type: penalty
+- id: drv-fine-due
+  question: Once I'm found guilty of a violation, how long do I have to pay the fine?
+  gold_rules: ["80-02"]
+  must_include: ["30 days"]
+  type: number
+- id: drv-fine-appeal
+  question: If I appeal the OATH decision, when do I have to pay the fine?
+  gold_rules: ["80-02"]
+  must_include: ["30 days after"]
+  type: procedure
+- id: drv-smoking
+  question: Can a driver smoke inside the vehicle, and what's the fine?
+  gold_rules: ["80-15"]
+  must_include: ["$150"]
+  type: penalty
+- id: drv-weapon
+  question: Can I keep a weapon in my taxi for protection?
+  gold_rules: ["80-15"]
+  must_include: ["Revocation"]
+  type: penalty
+- id: drv-lock-doors
+  question: Is a driver allowed to lock the rear doors while working?
+  gold_rules: ["80-15"]
+  must_include: ["consent"]
+  type: fact
+- id: drv-ezpass
+  question: Do I need an E-ZPass tag to drive a for-hire vehicle, and can I use my personal one?
+  gold_rules: ["80-15"]
+  must_include: ["personal"]
+  type: fact
+- id: drv-alcohol-hours
+  question: How long after drinking alcohol must a driver wait before driving their TLC vehicle?
+  gold_rules: ["80-14"]
+  must_include: ["six hours"]
+  type: number
+- id: drv-dwi-penalty
+  question: What's the penalty for driving a TLC vehicle while impaired?
+  gold_rules: ["80-14"]
+  must_include: ["Revocation"]
+  type: penalty
+- id: drv-annual-drug
+  question: Do drivers have to be drug tested every year?
+  gold_rules: ["80-14"]
+  must_include: ["annually"]
+  type: fact
+- id: drv-reckless
+  question: How many points does a reckless driving violation carry for a TLC driver?
+  gold_rules: ["80-14"]
+  must_include: ["4"]
+  type: number
+- id: drv-pvp-suspension
+  question: How many points in 15 months will get my TLC license suspended?
+  gold_rules: ["80-27"]
+  must_include: ["six"]
+  type: number
+- id: drv-pvp-revocation
+  question: How many points lead to revocation under the persistent violator program?
+  gold_rules: ["80-27"]
+  must_include: ["10"]
+  type: number
+- id: drv-pvp-course
+  question: Can taking a defensive driving course reduce my points with the TLC? By how much?
+  gold_rules: ["80-27"]
+  must_include: ["three"]
+  type: number
+- id: drv-fire-hydrant
+  question: Can I wait for a passenger in front of a fire hydrant?
+  gold_rules: ["80-13"]
+  must_include: ["seated"]
+  type: fact
+- id: drv-airport-solicit
+  question: Can a yellow cab driver look for passengers by cruising around LaGuardia?
+  gold_rules: ["80-19"]
+  must_include: ["Airports"]
+  type: fact
+- id: drv-taxi-stand
+  question: How close to a taxi stand can a driver cruise for fares?
+  gold_rules: ["80-19"]
+  must_include: ["100 feet"]
+  type: number
+- id: drv-extra-passenger
+  question: Can a taxi driver pick up another passenger while I'm already riding?
+  gold_rules: ["80-19"]
+  must_include: ["request"]
+  type: fact
+- id: drv-off-duty
+  question: I'm logged off and heading home. Can I still pick someone up on the way?
+  gold_rules: ["80-19"]
+  must_include: ["route"]
+  type: procedure
+- id: fhv-docs-in-car
+  question: Where do I have to keep the registration and insurance card in my for-hire vehicle?
+  gold_rules: ["80-24"]
+  must_include: ["visor"]
+  type: fact
+- id: fhv-license-display
+  question: Where should my TLC license be displayed in a for-hire car?
+  gold_rules: ["80-24"]
+  must_include: ["driver's seat"]
+  type: fact
+- id: fhv-black-car-holder
+  question: Do black car drivers need the license holder on the back of the seat?
+  gold_rules: ["80-24"]
+  must_include: ["clearly visible"]
+  type: fact
+- id: hvfhs-min-pay-mile
+  question: What is the minimum per-mile rate app companies must pay drivers for trips inside the city?
+  gold_rules: ["59D-22"]
+  must_include: ["$0.850"]
+  type: number
+- id: hvfhs-min-pay-minute
+  question: What is the minimum per-minute pay for high-volume for-hire drivers in the city?
+  gold_rules: ["59D-22"]
+  must_include: ["$0.287"]
+  type: number
+- id: hvfhs-cpi
+  question: Are the minimum driver pay rates for app-based trips adjusted for inflation?
+  gold_rules: ["59D-22"]
+  must_include: ["Consumer Price Index"]
+  type: fact
+- id: hvfhs-cruising-limit
+  question: What share of time can app-based for-hire cars spend cruising empty in the Manhattan congestion zone?
+  gold_rules: ["59D-21"]
+  must_include: ["31%"]
+  type: number
+- id: hvfhs-cruising-fine
+  question: How is a high-volume for-hire service fined for exceeding the cruising limit?
+  gold_rules: ["59D-21"]
+  must_include: ["$350", "100 hours"]
+  type: penalty
+- id: shl-exclusion-zone
+  question: Can a green cab pick up a street hail in Midtown Manhattan?
+  gold_rules: ["82-13"]
+  must_include: ["Hail Zone"]
+  type: fact
+- id: shl-exclusion-fine
+  question: What's the fine for a street hail livery picking up hails in the exclusionary zone the first time?
+  gold_rules: ["82-13"]
+  must_include: ["$500"]
+  type: penalty
+- id: ehail-tips
+  question: Can an e-hail app keep part of the tip a passenger gives the driver?
+  gold_rules: ["78-15"]
+  must_include: ["full amount"]
+  type: fact
+- id: ehail-fare-cap
+  question: Can an e-hail app charge a fare higher than what the taximeter shows?
+  gold_rules: ["78-15"]
+  must_include: ["Taximeter"]
+  type: fact
+- id: adj-summons-mail
+  question: How can the TLC serve a summons on a licensed driver?
+  gold_rules: ["68-05"]
+  must_include: ["first class mail"]
+  type: procedure
+- id: adj-temp-license
+  question: My license was suspended and I appealed. Can I get a temporary license while I wait?
+  gold_rules: ["68-07"]
+  must_include: ["temporary license"]
+  type: fact
+- id: adj-revocation-appeal
+  question: How long do I have to appeal the Chairperson's decision to revoke my license to the Commissioners?
+  gold_rules: ["68-11"]
+  must_include: ["30 calendar days"]
+  type: number
+
+# --- Not covered by the TLC rules: the assistant should say it cannot answer from the rules ---
+- id: na-speed-limit
+  question: What is the speed limit on the Brooklyn-Queens Expressway?
+  answerable: false
+  type: unanswerable
+- id: na-metrocard
+  question: How much does a monthly MetroCard cost?
+  answerable: false
+  type: unanswerable
+- id: na-uber-commission
+  question: What percentage of each fare does Uber keep as its commission?
+  answerable: false
+  type: unanswerable
+- id: na-weather
+  question: Will it snow in Manhattan tomorrow?
+  answerable: false
+  type: unanswerable
+- id: na-london
+  question: How do I get a black cab license in London?
+  answerable: false
+  type: unanswerable
+- id: na-insurance-price
+  question: Which insurance company has the cheapest policy for TLC drivers?
+  answerable: false
+  type: unanswerable
+- id: na-best-zone
+  question: Which neighborhood is the best place to find passengers on Friday nights?
+  answerable: false
+  type: unanswerable
+- id: na-tax
+  question: How much income tax do I owe on my rideshare earnings?
+  answerable: false
+  type: unanswerable
+- id: na-car-model
+  question: Is a Toyota Camry more fuel efficient than a Honda Accord?
+  answerable: false
+  type: unanswerable
+- id: na-office-hours
+  question: What time does the TLC Long Island City office open on Saturdays?
+  answerable: false
+  type: unanswerable
+- id: na-chicago
+  question: What are the rules for rideshare drivers in Chicago?
+  answerable: false
+  type: unanswerable
+- id: na-court-date
+  question: When is my hearing date at OATH?
+  answerable: false
+  type: unanswerable
+- id: na-lyft-bonus
+  question: How do Lyft's weekly driver bonuses work?
+  answerable: false
+  type: unanswerable
+- id: na-parking-ticket
+  question: How do I contest a parking ticket I got from the NYPD in my personal car?
+  answerable: false
+  type: unanswerable
