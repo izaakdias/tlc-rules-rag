@@ -1,0 +1,93 @@
+{
+  "n_questions": 72,
+  "rows": [
+    {
+      "retriever": "bm25",
+      "chunking": "paragraph-200",
+      "n_chunks": 1824,
+      "hit@1": 0.4027777777777778,
+      "recall@5": 0.6666666666666666,
+      "mrr@10": 0.5201278659611993,
+      "ndcg@10": 0.5813554375099982,
+      "recall@5_lenient": 0.8472222222222222,
+      "latency_p50_ms": 0.5564794919337146
+    },
+    {
+      "retriever": "dense",
+      "chunking": "paragraph-200",
+      "n_chunks": 1824,
+      "hit@1": 0.4027777777777778,
+      "recall@5": 0.7916666666666666,
+      "mrr@10": 0.5696538800705467,
+      "ndcg@10": 0.6533776578478961,
+      "recall@5_lenient": 0.9305555555555556,
+      "latency_p50_ms": 12.223416997585446
+    },
+    {
+      "retriever": "hybrid",
+      "chunking": "paragraph-200",
+      "n_chunks": 1824,
+      "hit@1": 0.4583333333333333,
+      "recall@5": 0.7916666666666666,
+      "mrr@10": 0.6045414462081129,
+      "ndcg@10": 0.6671723428912988,
+      "recall@5_lenient": 0.9583333333333334,
+      "latency_p50_ms": 12.93422900926089
+    },
+    {
+      "retriever": "dense+rerank",
+      "chunking": "paragraph-200",
+      "n_chunks": 1824,
+      "hit@1": 0.5972222222222222,
+      "recall@5": 0.8333333333333334,
+      "mrr@10": 0.7021164021164021,
+      "ndcg@10": 0.7495260166229856,
+      "recall@5_lenient": 0.9166666666666666,
+      "latency_p50_ms": 309.6093540007132
+    },
+    {
+      "retriever": "hybrid+rerank",
+      "chunking": "paragraph-200",
+      "n_chunks": 1824,
+      "hit@1": 0.5833333333333334,
+      "recall@5": 0.8055555555555556,
+      "mrr@10": 0.6871086860670194,
+      "ndcg@10": 0.740932671571603,
+      "recall@5_lenient": 0.9166666666666666,
+      "latency_p50_ms": 317.1271040046122
+    },
+    {
+      "retriever": "hybrid+rerank",
+      "chunking": "fixed-200",
+      "n_chunks": 1754,
+      "hit@1": 0.5277777777777778,
+      "recall@5": 0.8194444444444444,
+      "mrr@10": 0.6519014550264549,
+      "ndcg@10": 0.7167369859709252,
+      "recall@5_lenient": 0.9444444444444444,
+      "latency_p50_ms": 332.38272900052834
+    },
+    {
+      "retriever": "hybrid+rerank",
+      "chunking": "paragraph-100",
+      "n_chunks": 3657,
+      "hit@1": 0.5833333333333334,
+      "recall@5": 0.7777777777777778,
+      "mrr@10": 0.6683035714285714,
+      "ndcg@10": 0.7179955674829076,
+      "recall@5_lenient": 0.9444444444444444,
+      "latency_p50_ms": 171.26864549936727
+    },
+    {
+      "retriever": "hybrid+rerank",
+      "chunking": "paragraph-400",
+      "n_chunks": 1019,
+      "hit@1": 0.4444444444444444,
+      "recall@5": 0.7916666666666666,
+      "mrr@10": 0.6034446649029982,
+      "ndcg@10": 0.6715813860449976,
+      "recall@5_lenient": 0.9166666666666666,
+      "latency_p50_ms": 502.2032915003365
+    }
+  ]
+}

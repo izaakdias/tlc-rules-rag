@@ -1,0 +1,20 @@
+{
+  "retriever": "dense+rerank",
+  "cv_accuracy": 0.8604651162790697,
+  "fold_thresholds": [
+    -2.83,
+    -6.55,
+    -6.23,
+    -2.74,
+    -6.49
+  ],
+  "threshold": -6.23,
+  "answerable_scores": {
+    "p10": -2.474364948272705,
+    "median": 4.360487699508667
+  },
+  "unanswerable_scores": {
+    "median": -6.52089524269104,
+    "p90": -2.860407328605652
+  }
+}

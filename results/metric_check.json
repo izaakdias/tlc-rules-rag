@@ -1,0 +1,43 @@
+{
+  "n_pairs": 22,
+  "faithfulness_original": 0.8863636363636364,
+  "faithfulness_corrupted": 0.3409090909090909,
+  "caught_rate": 0.6363636363636364,
+  "examples": [
+    {
+      "id": "drv-age",
+      "original": 1.0,
+      "corrupted": 0.0,
+      "answer": "You need to be at least 19 years old [\u00a780-04].",
+      "corrupted_answer": "You need to be at least 45 years old ."
+    },
+    {
+      "id": "drv-out-of-state-record",
+      "original": 1.0,
+      "corrupted": 0.0,
+      "answer": "You need to provide an abstract of your driving record from New Jersey, dated no more than 90 days prior to the application date, covering at least the two years prior to the application date. [\u00a756-04]",
+      "corrupted_answer": "You need to provide an abstract of your driving record from New Jersey, dated no more than 187 days prior to the application date, covering at least the seven years prior to the application date. "
+    },
+    {
+      "id": "drv-license-term",
+      "original": 1.0,
+      "corrupted": 0.0,
+      "answer": "A new TLC Driver License is valid for 2 years [\u00a761B-05].",
+      "corrupted_answer": "A new TLC Driver License is valid for 11 years ."
+    },
+    {
+      "id": "drv-renew-when",
+      "original": 1.0,
+      "corrupted": 1.0,
+      "answer": "For medallion taxicab, SHL, and for-hire drivers, submit at least 30 days before the expiration date [\u00a780-06]. For for-hire service, submit at least 60 days before the expiration date [\u00a759A-06].",
+      "corrupted_answer": "For medallion taxicab, SHL, and for-hire drivers, submit at least 67 days before the expiration date . For for-hire service, submit at least 127 days before the expiration date ."
+    },
+    {
+      "id": "drv-renew-max",
+      "original": 1.0,
+      "corrupted": 1.0,
+      "answer": "The latest you can renew after your license expired is 60 days. [\u00a759A-06]",
+      "corrupted_answer": "The latest you can renew after your license expired is 127 days. "
+    }
+  ]
+}
